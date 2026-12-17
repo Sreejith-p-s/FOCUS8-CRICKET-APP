@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.next/
+coverage/
+.env
+.env.*
+!.env.example
+*.log
+prisma/schema.local.prisma
+prisma/local.db*
+.netlify/
+.codex/
+output/
+test-results/
+local-home.png

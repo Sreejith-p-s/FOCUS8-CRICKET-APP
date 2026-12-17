@@ -1,0 +1,52 @@
+{
+  "name": "cricket-scorer",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@9.15.4",
+  "scripts": {
+    "local:setup": "tsx infra/local-storage.ts setup",
+    "local:seed": "tsx infra/local-storage.ts seed",
+    "local:dev": "tsx infra/local-storage.ts dev",
+    "storage:postgres": "tsx infra/local-storage.ts postgres",
+    "dev": "corepack pnpm --parallel --filter api --filter web dev",
+    "build": "corepack pnpm --filter \"!cricket-scorer\" build",
+    "format": "prettier --write \"apps/**/*.{ts,tsx}\" \"packages/**/*.ts\" \"prisma/**/*.ts\"",
+    "format:check": "prettier --check \"apps/**/*.{ts,tsx}\" \"packages/**/*.ts\" \"prisma/**/*.ts\"",
+    "lint": "corepack pnpm --filter \"!cricket-scorer\" lint",
+    "prepare:hooks": "git config core.hooksPath .githooks",
+    "test": "corepack pnpm --filter \"!cricket-scorer\" test",
+    "test:coverage": "corepack pnpm --filter \"!cricket-scorer\" test:coverage",
+    "test:core": "corepack pnpm --filter cricengine test",
+    "test:auction": "corepack pnpm --filter @cricket-scorer/auction-core test",
+    "test:e2e": "corepack pnpm --filter api test:e2e",
+    "test:pg": "corepack pnpm --filter api test:pg",
+    "test:playwright": "playwright test",
+    "typecheck": "corepack pnpm --filter \"!cricket-scorer\" typecheck",
+    "prisma:migrate": "corepack pnpm prisma migrate dev",
+    "prisma:validate": "corepack pnpm prisma validate",
+    "prisma:generate": "corepack pnpm prisma generate",
+    "prisma:seed": "corepack pnpm prisma db seed"
+  },
+  "prisma": {
+    "seed": "tsx prisma/seed.ts"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.18.0",
+    "@next/eslint-plugin-next": "15.1.4",
+    "@playwright/test": "1.50.0",
+    "@types/node": "^22.10.7",
+    "@vitest/coverage-v8": "2.1.9",
+    "eslint": "^9.18.0",
+    "eslint-plugin-react-hooks": "5.1.0",
+    "prettier": "^3.4.2",
+    "prisma": "^6.2.1",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3",
+    "typescript-eslint": "^8.20.0",
+    "vitest": "^2.1.8"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.2.1"
+  }
+}

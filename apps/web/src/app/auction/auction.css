@@ -1,0 +1,149 @@
+.auction-page {
+  width: min(1280px, 100%);
+  margin: 0 auto;
+  padding: 20px clamp(16px, 4vw, 40px) 48px;
+}
+
+.auction-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(280px, 0.8fr);
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.auction-player {
+  padding: 22px;
+}
+
+.auction-player h1 {
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  margin-bottom: 10px;
+}
+
+.auction-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--field);
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.chip.rtm {
+  background: #fff6e0;
+  border-color: #efd39a;
+  color: #8a5a00;
+}
+
+.bid-value {
+  font-size: clamp(2.4rem, 6vw, 4.4rem);
+  font-weight: 900;
+  line-height: 1;
+}
+
+.countdown {
+  margin-top: 12px;
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px;
+  margin: 16px 0;
+}
+
+.team-bid {
+  display: grid;
+  gap: 6px;
+  text-align: left;
+  min-height: 132px;
+  border-left-width: 6px;
+}
+
+.team-bid:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.team-bid strong {
+  font-size: 1.05rem;
+}
+
+.auction-log-wrap {
+  overflow-x: auto;
+}
+
+.live-shell {
+  min-height: 100vh;
+  background: #08110e;
+  color: #f4f7f5;
+  padding: 24px clamp(16px, 4vw, 48px);
+}
+
+.live-shell .muted {
+  color: #a7b5ae;
+}
+
+.live-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: baseline;
+}
+
+.live-player {
+  margin: 48px 0 24px;
+}
+
+.live-player h1 {
+  font-size: clamp(3rem, 8vw, 7rem);
+  color: #fff;
+}
+
+.live-bid {
+  font-size: clamp(3.2rem, 9vw, 8rem);
+  font-weight: 900;
+  color: #7dffb5;
+}
+
+.live-teams {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 36px;
+}
+
+.live-team {
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  padding: 14px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.live-team.active {
+  outline: 3px solid #7dffb5;
+}
+
+.issue {
+  color: var(--warn);
+  font-weight: 700;
+}
+
+@media (max-width: 900px) {
+  .auction-hero,
+  .live-teams {
+    grid-template-columns: 1fr;
+  }
+}

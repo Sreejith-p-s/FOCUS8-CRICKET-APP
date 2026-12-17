@@ -1,0 +1,12 @@
+#!/usr/bin/env sh
+set -eu
+
+STAGED_FILES=$(git diff --cached --name-only --diff-filter=ACMR | grep -E '\.(ts|tsx|js|mjs|json|css|md)$' || true)
+if [ -n "$STAGED_FILES" ]; then
+  echo "Running Prettier check on staged files..."
+  corepack pnpm exec prettier --check $STAGED_FILES
+fi
+
+echo "Running workspace lint and typecheck..."
+corepack pnpm lint
+corepack pnpm typecheck

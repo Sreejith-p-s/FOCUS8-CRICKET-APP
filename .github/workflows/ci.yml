@@ -1,0 +1,122 @@
+name: Cric Engine CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  quality-tests-build:
+    name: Lint, Typecheck, Coverage, and Build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Enable Corepack
+        run: corepack enable
+
+      - name: Install dependencies
+        run: corepack pnpm install --frozen-lockfile
+
+      - name: Generate Prisma client
+        run: corepack pnpm prisma:generate
+
+      - name: Build workspace libraries
+        run: |
+          corepack pnpm --filter @cricket-scorer/shared build
+          corepack pnpm --filter cricengine build
+
+      - name: Prettier check
+        run: corepack pnpm format:check
+
+      - name: ESLint (strict type-aware + Next.js + React Hooks)
+        run: corepack pnpm lint
+
+      - name: TypeScript typecheck
+        run: corepack pnpm typecheck
+
+      - name: Unit, HTTP & Coverage tests
+        run: corepack pnpm test:coverage
+
+      - name: Build all apps and packages
+        run: corepack pnpm build
+
+  postgres-and-e2e:
+    name: PostgreSQL Integration & Playwright E2E
+    runs-on: ubuntu-latest
+    needs: quality-tests-build
+
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: cricket_scorer_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U postgres -d cricket_scorer_test"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=5
+
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd="redis-cli ping"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=5
+
+    env:
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/cricket_scorer_test?schema=public
+      TEST_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/cricket_scorer_test?schema=public
+      REDIS_URL: redis://localhost:6379
+      JWT_ACCESS_SECRET: ci-access-secret-placeholder
+      JWT_REFRESH_SECRET: ci-refresh-secret-placeholder
+      WEB_ORIGIN: http://localhost:3000
+      API_BASE_URL: http://localhost:4000/api/v1
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Enable Corepack
+        run: corepack enable
+
+      - name: Install dependencies
+        run: corepack pnpm install --frozen-lockfile
+
+      - name: Generate Prisma client and deploy schema
+        run: |
+          corepack pnpm prisma:generate
+          corepack pnpm prisma db push --skip-generate
+
+      - name: Build workspace libraries
+        run: |
+          corepack pnpm --filter @cricket-scorer/shared build
+          corepack pnpm --filter cricengine build
+
+      - name: Run PostgreSQL concurrency, transaction, and rollback tests
+        run: corepack pnpm test:pg
+
+      - name: Install Playwright Chromium and run browser E2E
+        run: |
+          corepack pnpm exec playwright install chromium
+          corepack pnpm test:playwright
