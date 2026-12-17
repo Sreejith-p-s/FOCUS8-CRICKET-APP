@@ -1,6 +1,10 @@
 "$schema" = "https://open-api.netlify.com/netlify.schema.json"
 
 [build]
+  base = "apps/web"
   command = "pnpm --filter cricengine --filter @cricket-scorer/auction-core --filter @cricket-scorer/shared --filter web build"
-  publish = "apps/web/.next"
+  publish = ".next"
   environment = { NODE_VERSION = "22" }
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
