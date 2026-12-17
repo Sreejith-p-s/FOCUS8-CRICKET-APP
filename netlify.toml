@@ -1,5 +1,6 @@
 "$schema" = "https://open-api.netlify.com/netlify.schema.json"
 
 [build]
-  command = "corepack pnpm --filter cricengine --filter @cricket-scorer/auction-core --filter @cricket-scorer/shared --filter web build"
+  command = "pnpm --filter cricengine --filter @cricket-scorer/auction-core --filter @cricket-scorer/shared --filter web build"
   publish = "apps/web/.next"
+  environment = { NODE_VERSION = "22" }
